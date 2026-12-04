@@ -1,0 +1,9 @@
+{% extends "securityapp/base_generic.html" %}
+
+{% block title %}<title>NoteBook</title>{% endblock %}
+
+{% block content %}
+  <h1>My notes</h1>
+  <p><a href="{% url 'dashboard' %}">Open notes dashboard</a></p>
+  {% if error %}<p>{{ error }}</p>{% endif %}
+{% endblock %}

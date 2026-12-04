@@ -1,0 +1,26 @@
+{% extends "securityapp/base_generic.html" %}
+
+{% block title %}Search notes{% endblock %}
+
+{% block content %}
+  <h1>Search notes</h1>
+  <form method="get">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search text">
+    <button type="submit">Search</button>
+  </form>
+  {% if query %}
+    <p>Search term: <strong>{{ query }}</strong></p>
+    {% if notes %}
+      {% for note in notes %}
+        <div>
+          <strong>{{ note.title }}</strong>
+          <p>{{ note.body }}</p>
+          <small>by {{ note.created_by.username }}</small>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No results.</p>
+    {% endif %}
+  {% endif %}
+  <p><a href="{% url 'home' %}">Back home</a></p>
+{% endblock %}

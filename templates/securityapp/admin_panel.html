@@ -1,0 +1,27 @@
+{% extends "securityapp/base_generic.html" %}
+
+{% block title %}Admin panel{% endblock %}
+
+{% block content %}
+  <h1>Admin panel</h1>
+  <p>Current username: {{ current_user }}</p>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Username</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Secret</th>
+    </tr>
+    {% for user in users %}
+      <tr>
+        <td>{{ user.id }}</td>
+        <td><a href="{% url 'profile' user.id %}">{{ user.username }}</a></td>
+        <td>{{ user.email }}</td>
+        <td>{% if user.is_admin %}Admin{% else %}User{% endif %}</td>
+        <td>{{ user.secret }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  <p><a href="{% url 'dashboard' %}">Return to dashboard</a></p>
+{% endblock %}

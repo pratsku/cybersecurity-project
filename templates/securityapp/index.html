@@ -1,0 +1,32 @@
+{% extends "securityapp/base_generic.html" %}
+
+{% block title %}
+  <title>NoteBook</title>
+{% endblock %}
+
+{% block navigation %}{% endblock %}
+
+{% block content %}
+  <h1>NoteBook</h1>
+  {% if error %}<p>{{ error }}</p>{% endif %}
+
+  <h2>Login</h2>
+  <form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+    <label>Username <input type="text" name="username" required></label>
+    <label>Password <input type="password" name="password" required></label>
+    <button type="submit">Sign in</button>
+  </form>
+
+  <h2>Register</h2>
+  <form method="post" action="{% url 'register' %}">
+    {% csrf_token %}
+    <label>Full name <input type="text" name="full_name" required></label>
+    <label>Email <input type="email" name="email" required></label>
+    <label>Username <input type="text" name="username" required></label>
+    <label>Password <input type="password" name="password" required></label>
+    <button type="submit">Create account</button>
+  </form>
+
+  <p><a href="{% url 'search' %}?q=project">Search notes</a></p>
+{% endblock %}

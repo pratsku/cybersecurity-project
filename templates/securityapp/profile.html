@@ -1,0 +1,11 @@
+{% extends "securityapp/base_generic.html" %}
+
+{% block title %}User profile{% endblock %}
+
+{% block content %}
+  <h1>{{ record.full_name }}'s profile</h1>
+  <p><strong>Username:</strong> {{ record.username }}</p>
+  <p><strong>Email:</strong> {{ record.email }}</p>
+  <p><strong>Secret data:</strong> {{ record.secret }}</p>
+  <p><a href="{% url 'dashboard' %}">Back to dashboard</a></p>
+{% endblock %}
